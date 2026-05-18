@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signed Out — HealthSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .logout-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      position: relative;
+    }
+
+    .logout-blob-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .logout-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 52px 44px;
+      text-align: center;
+    }
+
+    .logout-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--sage-pale);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      border: 2px solid rgba(122, 158, 142, .25);
+      animation: chatIn .4s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .logout-card h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .logout-card p {
+      color: var(--slate-light);
+      font-size: 15px;
+      font-weight: 300;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .logout-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .countdown-wrap {
+      font-size: 13px;
+      color: var(--slate-light);
+      margin-top: 20px;
+    }
+
+    .countdown-wrap span {
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .progress-bar-wrap {
+      height: 3px;
+      background: var(--border-s);
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 2px;
+      width: 100%;
+      transform-origin: left;
+      animation: shrink 4s linear forwards;
+    }
+
+    @keyframes shrink {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0); }
+    }
+
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 36px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="logout-blob-wrap">
+    <div class="blob b1" style="opacity:.2;"></div>
+    <div class="blob b2" style="opacity:.15; animation-delay:-4s;"></div>
+    <div class="blob b3" style="opacity:.14; animation-delay:-8s;"></div>
+  </div>
+
+  <main class="logout-page">
+    <div class="logout-card glass">
+
+      <a href="index.html" class="auth-logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.65-7 10-7 10z" />
+            <path d="M3 12h4l2-3 3 6 2-3h7" />
+          </svg>
+        </span>
+        Health<span class="logo-accent">Sync</span>
+      </a>
+
+      <div class="logout-icon">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+      </div>
+
+      <h1>You've been signed out</h1>
+      <p>Your data is safely stored on your device. See you again soon!</p>
+
+      <div class="logout-actions">
+        <a href="signin.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" />
+          </svg>
+          Sign back in
+        </a>
+        <a href="index.html" class="btn btn-ghost">Back to Home</a>
+      </div>
+
+      <div class="countdown-wrap">
+        Redirecting to home in <span id="countdownNum">4</span>s…
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Perform the actual logout
+    LS.set('hs.isLoggedIn', false);
+    // Keep profile data (hs.profile) so it's still there when they sign in again
+
+    // Countdown redirect
+    let count = 4;
+    const numEl = document.getElementById('countdownNum');
+    const timer = setInterval(() => {
+      count--;
+      numEl.textContent = count;
+      if (count <= 0) {
+        clearInterval(timer);
+        window.location.href = 'index.html';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

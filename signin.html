@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — HealthSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      position: relative;
+    }
+
+    .auth-blob-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .auth-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      padding: 44px 40px;
+    }
+
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 32px;
+      text-decoration: none;
+    }
+
+    .auth-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .auth-head h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .auth-head p {
+      color: var(--slate-light);
+      font-size: 14.5px;
+      font-weight: 300;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .auth-field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .auth-field input {
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-s);
+      background: var(--ivory-dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--sage);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(122, 158, 142, .12);
+    }
+
+    .auth-field input.err-field {
+      border-color: #b94040;
+      box-shadow: 0 0 0 3px rgba(185, 64, 64, .1);
+    }
+
+    .auth-err {
+      font-size: 12px;
+      color: #b94040;
+      min-height: 16px;
+    }
+
+    .auth-forgot {
+      text-align: right;
+      font-size: 13px;
+      color: var(--sage);
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: -4px;
+    }
+
+    .auth-forgot:hover {
+      color: #5e8577;
+    }
+
+    .auth-submit {
+      margin-top: 4px;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 4px 0;
+    }
+
+    .auth-divider span {
+      font-size: 12.5px;
+      color: var(--slate-light);
+      white-space: nowrap;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-s);
+    }
+
+    .auth-switch {
+      text-align: center;
+      font-size: 14px;
+      color: var(--slate-light);
+    }
+
+    .auth-switch a {
+      color: var(--sage);
+      font-weight: 600;
+      transition: color .15s;
+    }
+
+    .auth-switch a:hover {
+      color: #5e8577;
+    }
+
+    .auth-alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      animation: fadeUp .3s ease;
+    }
+
+    .auth-alert.error {
+      background: #fdf0f0;
+      color: #b94040;
+      border: 1px solid #f0c0c0;
+    }
+
+    .auth-alert.success {
+      background: var(--sage-pale);
+      color: #3d6b5a;
+      border: 1px solid rgba(122, 158, 142, .3);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 46px;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--slate-light);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      transition: color .15s;
+    }
+
+    .pw-toggle:hover {
+      color: var(--sage);
+    }
+
+    .auth-back {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+      transition: color .15s;
+      z-index: 10;
+    }
+
+    .auth-back:hover {
+      color: var(--sage);
+    }
+
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="index.html" class="auth-back">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
+    </svg>
+    Back to Home
+  </a>
+
+  <div class="auth-blob-wrap">
+    <div class="blob b1" style="opacity:.25;"></div>
+    <div class="blob b2" style="opacity:.2;"></div>
+    <div class="blob b3" style="opacity:.18;"></div>
+  </div>
+
+  <main class="auth-page">
+    <div class="auth-card glass">
+
+      <a href="index.html" class="auth-logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.65-7 10-7 10z" />
+            <path d="M3 12h4l2-3 3 6 2-3h7" />
+          </svg>
+        </span>
+        Health<span class="logo-accent">Sync</span>
+      </a>
+
+      <div class="auth-head">
+        <h1>Welcome back</h1>
+        <p>Sign in to continue your journey</p>
+      </div>
+
+      <div id="authAlert" hidden></div>
+
+      <form class="auth-form" id="signInForm" novalidate>
+
+        <div class="auth-field">
+          <label for="siEmail">Email</label>
+          <input type="email" id="siEmail" placeholder="you@email.com" autocomplete="email" />
+          <span class="auth-err" id="siEmailErr"></span>
+        </div>
+
+        <div class="auth-field">
+          <label for="siPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="siPassword" placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" class="pw-toggle" id="siPwToggle" aria-label="Toggle password visibility">
+              <svg id="siEyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <span class="auth-err" id="siPasswordErr"></span>
+        </div>
+
+        <div class="auth-forgot" id="forgotLink">Forgot password?</div>
+
+        <button type="submit" class="btn btn-primary w-full auth-submit" id="signInBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" />
+          </svg>
+          Sign In
+        </button>
+
+      </form>
+
+      <div class="auth-divider" style="margin-top:20px;">
+        <span>Don't have an account?</span>
+      </div>
+
+      <div class="auth-switch" style="margin-top:6px;">
+        <a href="signup.html">Create a free account →</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // ── Sign In Page Logic ──
+    const siForm     = document.getElementById('signInForm');
+    const siEmail    = document.getElementById('siEmail');
+    const siPassword = document.getElementById('siPassword');
+    const siAlert    = document.getElementById('authAlert');
+
+    // Password toggle
+    document.getElementById('siPwToggle').addEventListener('click', () => {
+      const isPw = siPassword.type === 'password';
+      siPassword.type = isPw ? 'text' : 'password';
+      document.getElementById('siEyeIcon').innerHTML = isPw
+        ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>`
+        : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+    });
+
+    // Forgot password
+    document.getElementById('forgotLink').addEventListener('click', () => {
+      showAlert('Password reset is not available in the demo. Try signing in with your registered credentials.', 'error');
+    });
+
+    function clearErrors() {
+      document.getElementById('siEmailErr').textContent = '';
+      document.getElementById('siPasswordErr').textContent = '';
+      siEmail.classList.remove('err-field');
+      siPassword.classList.remove('err-field');
+    }
+
+    function showAlert(msg, type) {
+      siAlert.className = 'auth-alert ' + type;
+      siAlert.textContent = msg;
+      siAlert.removeAttribute('hidden');
+    }
+
+    siForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+      siAlert.setAttribute('hidden', '');
+
+      const email = siEmail.value.trim();
+      const pass  = siPassword.value;
+      let valid   = true;
+
+      if (!email) {
+        document.getElementById('siEmailErr').textContent = 'Email is required.';
+        siEmail.classList.add('err-field');
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('siEmailErr').textContent = 'Please enter a valid email.';
+        siEmail.classList.add('err-field');
+        valid = false;
+      }
+
+      if (!pass) {
+        document.getElementById('siPasswordErr').textContent = 'Password is required.';
+        siPassword.classList.add('err-field');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const result = HS_Auth.signIn(email, pass);
+      if (result.ok) {
+        showAlert('Signed in successfully! Redirecting…', 'success');
+        document.getElementById('signInBtn').disabled = true;
+        setTimeout(() => { window.location.href = 'index.html'; }, 900);
+      } else {
+        showAlert(result.error, 'error');
+        siEmail.classList.add('err-field');
+        siPassword.classList.add('err-field');
+      }
+    });
+
+    // If already logged in, redirect
+    if (typeof HS_Auth !== 'undefined' && HS_Auth.isLoggedIn()) {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
