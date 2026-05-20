@@ -843,54 +843,6 @@ img {
   font-family: 'Cormorant Garamond', serif;
 }
 
-/* ── Responsive Adjustments for Profile ── */
-@media (max-width: 1024px) {
-  .profile-page-grid {
-    grid-template-columns: 280px 1fr;
-    gap: 24px;
-  }
-}
-
-@media (max-width: 820px) {
-  .profile-page-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .profile-card {
-    position: static;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  .contact-split {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-}
-
-@media (max-width: 560px) {
-  .profile-card {
-    padding: 24px 20px;
-  }
-
-  .profile-section {
-    padding: 22px 18px;
-  }
-
-  .profile-stats {
-    gap: 16px;
-  }
-
-  .ps-stat strong {
-    font-size: 20px;
-  }
-
-  .big-avatar {
-    width: 76px;
-    height: 76px;
-    font-size: 28px;
-  }
-}
 /* ── Hero ── */
 .hero {
   position: relative;
@@ -2461,76 +2413,215 @@ img {
   }
 }
 
-@media(max-width:820px) {
+*, *::before, *::after {
+  min-width: 0;
+}
+
+@media (max-width: 820px) {
   .nav-links {
-    display: none
+    display: none;
   }
 
-  #searchInput {
-    min-width: 120px
-  }
 
-  .search-btn {
-    display: none
-  }
-
-  .add-note-row {
-    grid-template-columns: 1fr
-  }
-
-  .testimonial-grid {
-    grid-template-columns: 1fr
-  }
-}
-
-@media(max-width:720px) {
-  .footer-inner {
-    grid-template-columns: 1fr
-  }
-
-  .footer-meta {
-    text-align: left;
-    align-items: flex-start
-  }
-}
-
-@media(max-width:560px) {
-  .hero {
-    padding: 120px 0 60px
-  }
-
-  .section {
-    padding: 70px 0
-  }
-
-  .nav-inner {
-    gap: 10px;
-    padding: 12px 16px
-  }
-
-  .container {
-    padding: 0 18px
-  }
-
-  .features-grid {
-    grid-template-columns: 1fr
-  }
-
-  .hero-stats {
-    gap: 22px
-  }
-
-  .chat-panel {
-    width: calc(100vw - 32px);
-    height: 70vh
+  .nav-actions {
+    gap: 8px;
   }
 
   .search-wrap {
-    padding-left: 30px
+    padding-left: 30px;
   }
 
   #searchInput {
     min-width: 100px;
-    font-size: 13px
+    width: 100px;
+    font-size: 13px;
+  }
+
+
+  .search-btn {
+    display: none;
+  }
+
+  .add-note-row {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .search-wrap {
+    padding: 6px 8px 6px 30px;
+  }
+
+  #searchInput {
+    min-width: 80px;
+    width: 80px;
+    font-size: 12.5px;
+  }
+
+
+  .nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .profile-wrap {
+    flex-shrink: 0;
+  }
+
+  .profile-dropdown {
+    right: 0;
+    width: min(278px, calc(100vw - 24px));
+  }
+
+  .search-results {
+    left: auto;
+    right: 0;
+    width: min(340px, calc(100vw - 24px));
+  }
+
+  
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .price-card.featured {
+    transform: none;
+  }
+
+
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 110px 0 56px;
+  }
+
+  .section {
+    padding: 60px 0 80px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+
+  .nav-inner {
+    gap: 8px;
+    padding: 11px 14px;
+  }
+
+  .logo span:not(.logo-mark):not(.logo-accent) {
+  
+    font-size: 17px;
+  }
+
+  .logo {
+    font-size: 17px;
+    gap: 7px;
+  }
+
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .search-wrap {
+    padding: 6px 8px 6px 32px;
+    min-width: 42px;
+  }
+
+  #searchInput {
+    min-width: 0;
+    width: 72px;          
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .search-icon {
+    left: 10px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .hero-stats {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .chat-panel {
+    width: calc(100vw - 24px);
+    height: 72vh;
+    right: 0;
+  }
+
+  .modal {
+    padding: 24px 18px;
+    max-height: 92vh;
+    border-radius: 18px;
+  }
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-meta {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .picker-row {
+    grid-template-columns: 1fr;
+  }
+
+  .picker-row .btn {
+    width: 100%;
+  }
+  .hero-review {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .nr-actions {
+    flex-wrap: wrap;
+  }
+
+  .nr-actions .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 400px) {
+  #searchInput {
+    width: 56px;
+  }
+
+  .nav-inner {
+    padding: 10px 12px;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .logo-mark {
+    width: 27px;
+    height: 27px;
   }
 }
