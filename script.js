@@ -10,6 +10,18 @@ const LS = {
   }
 };
 
+// ── Global Auth Gate ─────────────────────────────────────────────────────────
+// Pages that don't require login (the auth pages themselves)
+const AUTH_EXEMPT_PAGES = ['signin.html', 'signup.html', 'logout.html'];
+
+(function authGate() {
+  const page = window.location.pathname.split('/').pop() || 'index.html';
+  const isExempt = AUTH_EXEMPT_PAGES.some(p => page === p);
+  if (!isExempt && LS.get('hs.isLoggedIn', false) !== true) {
+    window.location.replace('signin.html');
+  }
+})();
+
 // ── Auth System ──────────────────────────────────────────────────────────────
 
 const HS_Auth = {
