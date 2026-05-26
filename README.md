@@ -49,4 +49,4 @@ Backend database connectivity
 User authentication with Firebase
 Dark/Light mode support
 👩‍💻 Author
-Developed by Deevanshi and Divyanshi
+Developed by Deevanshi
